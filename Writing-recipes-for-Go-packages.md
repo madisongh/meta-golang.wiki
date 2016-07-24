@@ -37,7 +37,7 @@ Go has built-in facilities for writing package tests, so the bbclass will automa
 If you want to disable the creation of ptests, just set ```PTEST_ENABLED = "0"``` in your recipe.
 
 ## GOTPTESTBUILDFLAGS
-This variable is passed to the ***go test*** command when compiling package tests.  The default is ```"${GOBUILDFLAGS} -c"```, so tests are only compiled and linked, not executed, during the build.
+This variable is passed to the **go test** command when compiling package tests.  The default is ```"${GOBUILDFLAGS} -c"```, so tests are only compiled and linked, not executed, during the build.
 
 ## GOPTESTFLAGS
 This variable is included in the script generated to run package tests on the target.  Default value is ```-test.v```, for verbose test output.
