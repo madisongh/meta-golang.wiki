@@ -17,7 +17,7 @@ inherit golang
 # Specify GO_SRCROOT, not S
 The tasks in **golang.bbclass** structure the per-package build directories with the layout required by the **go** tool, so the sources are always placed under ```${WORKDIR}/go/src```, and that location is what the bbclass uses as the value of the S variable.  The GOPATH variable gets set to ```${WORKDIR}/go``` when the **go** tools is invoked.
 
-Instead of setting the S variable, as you would normally do in an OE recipe, your recipe must set GO_SRCROOT to be the directory path under ```$GOPATH/src``` where the Go package is located during the buidl.  This is typically the same as the Go import path, and is also usually the location of the source code repository (starting with the domain name of the repository location).
+Instead of setting the S variable, as you would normally do in an OE recipe, your recipe must set GO_SRCROOT to be the directory path under ```$GOPATH/src``` where the Go package is located during the build.  This is typically the same as the Go import path, and is also usually the location of the source code repository (starting with the domain name of the repository location).
 
 # Go-specific variable settings
 The following variables are specific to Go packages:
@@ -30,6 +30,9 @@ This variable currently defaults to ```"0"```, and causes all packages to be bui
 
 ## GO_PARALLEL_BUILD
 By default, this variable tracks the value of PARALLEL_MAKE, controlling the ```-p``` option passed to the ***go*** build tool.
+
+## CGO_ENABLED
+If your Go package uses **cgo**, you should set CGO_ENABLED to ```"1"``` in your recipe.
 
 # Package test support
 Go has built-in facilities for writing package tests, so the bbclass will automatically build package tests and generate ptest packages if you have ptests enabled in your DISTRO_FEATURES.
