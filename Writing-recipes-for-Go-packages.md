@@ -9,7 +9,7 @@ SRC_URI = "git://${GO_SRCROOT}"
 SRCREV = "${AUTOREV}"
 PV = "1.0+git${SRCPV}"
 
-DEPENDS = "<enumerate dependencies here"
+DEPENDS = "<enumerate dependencies here>"
 
 inherit golang
 ```
@@ -32,7 +32,7 @@ This variable currently defaults to ```"0"```, and causes all packages to be bui
 By default, this variable tracks the value of PARALLEL_MAKE, controlling the ```-p``` option passed to the ***go*** build tool in the do_compile task.
 
 ## GO_INSTALL
-This variable can be used to enumerate specific Go packages to be built from the source repository.  This defaults to using the ***go*** tool's `...` wildcard, which lets ***go*** build every package included in the sources (although and vendored packages are omitted automatically).  You should probably keep the default value, since other packages that depend on the one being built will likely be assuming that the entire package is available.  Available in morty and later releases.
+This variable can be used to enumerate specific Go packages to be built from the source repository.  This defaults to using the ***go*** tool's `...` wildcard, which lets ***go*** build every package included in the sources (although any vendored packages are omitted automatically).  You should probably keep the default value, since other packages that depend on the one being built will likely be assuming that the entire package is available.  Available in morty and later releases.
 
 ## GO_INSTALL_FILTEROUT
 This variable holds a regular expression that can be used to filter out those packages/subdirectories that should _not_ be built.  Set by default to `/vendor/` to exclude any vendored packages that might be needed for the build, this can also be used to exclude sample code/programs, which are often not well-maintained, don't build, or are not needed by consumers of the package.  Uses **egrep** regular expression syntax. Available in morty and later releases.
